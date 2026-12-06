@@ -6,7 +6,7 @@ look away from the terminal and still know when a turn is done.
 - Plays on both successful and failed executions.
 - Skips subagent sessions by default, so one completed task makes one sound.
 - Uses the first available system player; no extra dependency.
-- Ships a short three-note chime (`assets/notify.wav`), replaceable with your own file.
+- Ships a short two-note chime (`assets/notify.wav`), replaceable with your own file.
 
 ## Install
 
