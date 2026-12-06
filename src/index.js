@@ -1,10 +1,10 @@
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { claimPlay } from "./claim.js"
 import { playSound } from "./sound.js"
 
 const DEFAULT_SOUND = join(dirname(fileURLToPath(import.meta.url)), "..", "assets", "notify.wav")
-const COOLDOWN_MS = 1000
 
 export function shouldNotify(session, onlyMainSession) {
   return !onlyMainSession || !session?.parentID
@@ -20,7 +20,6 @@ export default {
     const sound = typeof ctx.options.sound === "string" ? ctx.options.sound : DEFAULT_SOUND
     const onlyMainSession = ctx.options.onlyMainSession !== false
     const controller = new AbortController()
-    let last = 0
 
     void (async () => {
       for await (const event of ctx.event.subscribe({
@@ -30,10 +29,7 @@ export default {
         if (!inLocation(event, ctx.location.directory)) continue
         const session = await ctx.session.get({ sessionID: event.data.sessionID }).catch(() => undefined)
         if (!shouldNotify(session, onlyMainSession)) continue
-
-        const now = Date.now()
-        if (now - last < COOLDOWN_MS) continue
-        last = now
+        if (!claimPlay(event.id)) continue
 
         void playSound(sound)
       }
