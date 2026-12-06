@@ -1,0 +1,34 @@
+{
+  "name": "opencode-alert-sound",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that plays a notification sound when an agent finishes a task.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "notification",
+    "sound",
+    "alert"
+  ],
+  "license": "MIT",
+  "author": "nankonyo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nankonyo/opencode-alert-sound.git"
+  },
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}
