@@ -7,7 +7,9 @@ look away from the terminal and still know when a turn is done.
 - Plays once per finished turn, even when OpenCode loads the plugin in several locations.
 - Skips subagent sessions by default, so one completed task makes one sound.
 - Uses the first available system player; no extra dependency.
-- Ships a loud four-note ascending chime (`assets/notify.wav`), replaceable with your own file.
+- Ships a soft four-note ascending chime (`assets/notify.wav`, peak −18 dBFS) so it stays comfortable on
+  headphones; replace it with your own file, or re-level it with
+  `ffmpeg -i in.wav -af volume=-24dB -c:a pcm_s16le assets/notify.wav`.
 
 ## Install
 
